@@ -7,6 +7,7 @@
 <meta name="description" content="プログラムを書けない40代の会社員が、AI（Claude）に頼んで作ったツールです。無料で使えます。入れた数字はどこにも送りません。">
 <link rel="canonical" href="https://reboot-lab-liv.github.io/liv-tools/">
 <link rel="stylesheet" href="assets/style.css?v=648815b4">
+<style>.cards li[hidden]{display:none}</style>
 </head>
 <body>
 <header class="site-head"><a class="brand" href="./">会社員の再起動ラボ｜ツール</a></header>
@@ -14,11 +15,27 @@
   <h1>AIと作ったツール</h1>
   <p class="lead">プログラムを書けない40代の会社員が、AI（Claude）に頼んで、直して、作ったツールです。無料で使えます。入れた数字はどこにも送りません。</p>
   <ul class="cards">
-    <li><a href="nisa-simulator/">NISA 積立・取り崩しシミュレーション（毎月いくら使えるか）</a><br>毎月の積立額と利回り（例）を入れると、NISA の上限1,800万円まで何年かかるか、取り崩しを始めてから100歳までお金がもつか、100歳までショートしない毎月の取り崩し額が分かります。</li>
+    <li data-win="|2026-12-16T00:00:00+09:00;2026-12-30T21:00:00+09:00|"><a href="side-income-simulator/">副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）</a><br>ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。</li>
+    <li data-win="|2026-12-16T21:00:00+09:00;2026-12-16T21:00:00+09:00|"><a href="furusato-limit/">ふるさと納税の上限の目安と、返礼品の組み合わせ（カテゴリ別・価格帯別）</a><br>年収と家族構成（例）を入れると、全額控除される寄付の上限の目安と、寄付済みを引いた「あと寄付できる目安」が分かります。カテゴリ×価格帯の表でマスを選ぶと、残りがすぐ減り、Amazon ふるさと納税の検索結果も開けます。</li>
+    <li data-win="|2026-12-16T21:00:00+09:00;2026-12-16T21:00:00+09:00|"><a href="nisa-simulator/">NISA 積立・取り崩しシミュレーション（毎月いくら使えるか）</a><br>毎月の積立額と利回り（例）を入れると、NISA の上限1,800万円まで何年かかるか、取り崩しを始めてから100歳までお金がもつか、100歳までショートしない毎月の取り崩し額が分かります。</li>
+    <li class="empty" hidden>準備中です。</li>
   </ul>
 </main>
+<script>
+(function(){
+  var now = Date.now(), n = 0;
+  document.querySelectorAll("li[data-win]").forEach(function(li){
+    var ok = li.dataset.win.split(";").some(function(w){
+      var p = w.split("|");
+      return (!p[0] || now >= Date.parse(p[0])) && (!p[1] || now < Date.parse(p[1]));
+    });
+    li.hidden = !ok; if(ok) n++;
+  });
+  var e = document.querySelector("li.empty"); if(e) e.hidden = n > 0;
+})();
+</script>
 <footer class="site-foot">
-  <p>作った人：リブ（会社員の再起動ラボ）｜<a href="https://www.youtube.com/@reboot-lab-liv">YouTube</a>｜<a href="https://note.com/reboot_lab_liv">note</a></p>
+  <p>作った人：リブ（会社員の再起動ラボ）｜<a href="https://www.youtube.com/@reboot-lab-liv">YouTube</a>｜<a href="https://note.com/reboot_lab_liv">note</a>｜<a href="https://x.com/rebootlabliv">X</a></p>
 </footer>
 </body>
 </html>

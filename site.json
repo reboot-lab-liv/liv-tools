@@ -5,12 +5,40 @@
       "slug": "nisa-simulator",
       "title": "NISA 積立・取り崩しシミュレーション（毎月いくら使えるか）",
       "description": "毎月の積立額と利回り（例）を入れると、NISA の上限1,800万円まで何年かかるか、取り崩しを始めてから100歳までお金がもつか、100歳までショートしない毎月の取り崩し額が分かります。",
-      "episode": "007",
+      "episode": "008",
       "video_title": "NISAで毎月いくら使える？40代会社員が取り崩しシミュレーターをClaudeで作ってみた",
       "video_url": "https://www.youtube.com/watch?v=mRZsOMvCR1M",
       "note_title": "お金のツール集と作り方",
+      "release": "2026-12-16 21:00",
+      "preview_until": "2026-12-16 21:00",
       "published": "2026-10-09",
-      "updated": "2026-10-10"
+      "updated": "2026-11-28"
+    },
+    {
+      "slug": "furusato-limit",
+      "title": "ふるさと納税の上限の目安と、返礼品の組み合わせ（カテゴリ別・価格帯別）",
+      "description": "年収と家族構成（例）を入れると、全額控除される寄付の上限の目安と、寄付済みを引いた「あと寄付できる目安」が分かります。カテゴリ×価格帯の表でマスを選ぶと、残りがすぐ減り、Amazon ふるさと納税の検索結果も開けます。",
+      "episode": "006",
+      "video_title": "ふるさと納税、年末に何を選ぶ？40代会社員が上限まで選べるツールをClaudeで作ってみた",
+      "video_url": "https://www.youtube.com/watch?v=G10MpVrPg9Q",
+      "note_title": "お金のツール集と作り方",
+      "release": "2026-12-16 21:00",
+      "preview_until": "2026-12-16 21:00",
+      "published": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "slug": "side-income-simulator",
+      "title": "副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）",
+      "description": "ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。",
+      "episode": "011",
+      "video_title": "副業で月5万円まで何年？40代会社員がシミュレーターをClaudeで作ってみた",
+      "video_url": "",
+      "note_title": "お金のツール集と作り方",
+      "release": "2026-12-30 21:00",
+      "preview_until": "2026-12-16 00:00",
+      "published": "2026-11-28",
+      "updated": "2026-11-28"
     }
   ]
 }
