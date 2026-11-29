@@ -153,10 +153,13 @@ window.livNavSet = function(n){
   });
 };
 (function(){
-  var f = location.pathname.split('/').pop();
-  var n = f.indexOf('check') >= 0 ? 1 : f.indexOf('detail') >= 0 ? 2 : f.indexOf('report') >= 0 ? 3 : f.indexOf('review') >= 0 ? 4 : 0;
+  /* 作業用の名前（index.html など）と、公開用の名前（index.html・one.html など）の両方で見分ける */
+  var f = location.pathname.split('/').pop().toLowerCase();
+  var has = function(){ for(var i=0;i<arguments.length;i++){ if(f.indexOf(arguments[i]) >= 0) return true; } return false; };
+  var n = (f === '' || has('check','index')) ? 1 : has('detail') ? 2 : has('report') ? 3 : has('review') ? 4 : 0;
   window.livNavSet(n);
-  ['patterns','tool'].forEach(function(k){ if(f.indexOf(k) >= 0){ var x = document.querySelector('.lnav .extra a[data-x='+k+']'); if(x) x.classList.add('on'); } });
+  var x = has('patterns') ? 'patterns' : has('tool','one') ? 'tool' : '';
+  if(x){ var a = document.querySelector('.lnav .extra a[data-x='+x+']'); if(a) a.classList.add('on'); }
 })();
 </script>
 <!--NAV-END-->
