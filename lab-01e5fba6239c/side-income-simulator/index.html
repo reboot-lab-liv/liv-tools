@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）｜会社員の再起動ラボ</title>
+<meta name="description" content="ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。">
+<meta property="og:title" content="副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）">
+<meta property="og:description" content="ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reboot-lab-liv.github.io/liv-tools/side-income-simulator/">
+<link rel="canonical" href="https://reboot-lab-liv.github.io/liv-tools/side-income-simulator/">
+<link rel="stylesheet" href="../../assets/style.css?v=e869c349">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../">会社員の再起動ラボ｜ツール</a>
+</header>
+<main>
+  <h1>副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）</h1>
+  <p class="lead">ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。</p>
+
+  <section class="tool" aria-label="ツール">
+    <iframe id="tool" src="tool.html" title="副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）" loading="lazy"></iframe>
+  </section>
+
+  <section class="notice">
+    <h2>使うときの注意</h2>
+    <ul>
+      <li>入れた数字は、この画面の中だけで計算します。どこにも送りません。保存もしません。</li>
+      <li>利回りや物価の上がり方などの前提は「例」です。将来の結果を約束するものではありません。</li>
+      <li>特定の金融商品や投資をすすめるものではありません。大事な判断は、公式の情報で確かめてください。</li>
+      <li>再生数・単価・収益化の条件はすべて例です</li>
+      <li>収益化の条件は各サービスの公式の案内で確かめてください</li>
+      <li>ストック型の副業（広告・アフィリエイト・販売）だけを対象にし、仕事の受注は入れていません</li>
+    </ul>
+  </section>
+
+  <section class="howto">
+    <h2>使い方</h2>
+    <ol>
+      <li>上のタブで「組み合わせ」か媒体を選ぶ</li>
+      <li>左で目標の月収とジャンルを選ぶ</li>
+      <li>媒体ごとに週の投稿数と1本の時間を動かす</li>
+      <li>悲観・平均・楽観を切り替えて、届くまでの期間と道のりを見る</li>
+      <li>細かい前提は「詳細設定」で自分の数字に置き換える</li>
+    </ol>
+  </section>
+
+  <section class="record">
+    <h2>このツールを作った記録</h2>
+    <p>プログラムを書けない40代の会社員が、AI（Claude）に頼んで、直して、作ったツールです。どう頼んだか、どこでつまずいたかは動画で紹介しています。</p>
+    <div class="rec-links">
+      <a class="rec yt" href="https://www.youtube.com/watch?v=uysL-YddT5A" target="_blank" rel="noopener"><span class="k">動画で見る（YouTube）</span><span class="t">副業で月5万円まで何年？40代会社員がシミュレーターをClaudeで作ってみた</span></a>
+      <a class="rec note" href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener"><span class="k">作り方を読む（note）</span><span class="t">お金のツール集と作り方</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <p class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></p>
+  <p>入れた数字はどこにも送りません</p>
+  <p class="by">作った人：リブ ＆ 相棒（Claude）｜&copy; 2026 会社員の再起動ラボ</p>
+</footer>
+<script>
+// ツール（同じサイトの tool.html）の高さに合わせて、枠を伸ばす
+(function () {
+  var f = document.getElementById('tool');
+  function fit() {
+    try { var b = f.contentWindow.document.body; f.style.height = Math.ceil(b.getBoundingClientRect().height + parseFloat(getComputedStyle(b).marginTop) + parseFloat(getComputedStyle(b).marginBottom)) + 16 + 'px'; } catch (e) {}
+  }
+  f.addEventListener('load', function () {
+    // ページにフッターがあるので、ツールの中のフッターは隠す（tool.html を直接開いたときは出る）
+    try { var st = f.contentWindow.document.createElement('style'); st.textContent = 'footer.brand{display:none!important}'; f.contentWindow.document.head.appendChild(st); } catch (e) {}
+    fit();
+    try { new ResizeObserver(fit).observe(f.contentWindow.document.body); } catch (e) { setInterval(fit, 1000); }
+  });
+})();
+</script>
+</body>
+</html>
