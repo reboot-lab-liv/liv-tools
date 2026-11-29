@@ -235,7 +235,7 @@ window.livNavSet = function(n){
     </div>
   </section>
 
-  <p class="note">このシートは、悩みの整理を手伝うものです。答えを決めたり、診断したりはしません。選んだ内容はこの端末のブラウザの中だけに保存し、どこにも送りません。眠れない・食べられないなど、つらさが続くときは、医療機関や公的な相談窓口に相談してください。</p>
+  <p class="note">このシートは、悩みの整理を手伝うものです。答えを決めたり、診断したりはしません。選んだ内容はこの端末のブラウザの中だけに保存します。どんな条件で使われたかは、ツールをよくするための集計にだけ使います。個人情報は含みません。眠れない・食べられないなど、つらさが続くときは、医療機関や公的な相談窓口に相談してください。</p>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -401,10 +401,22 @@ body > .site-foot{flex-shrink:0}
 @media print{.site-foot{display:none!important}}
 </style>
 <footer class="site-foot">
-  <p class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></p>
-  <p>選んだ内容はどこにも送りません</p>
+  <p class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a>｜<a href="../../privacy.html">アクセス解析について</a></p>
   <p class="by">作った人：リブ ＆ 相棒（Claude）｜&copy; 2026 会社員の再起動ラボ</p>
 </footer>
 <!--FOOT-END-->
+<script>
+// アクセス解析で送る条件（site/assets/log.js が読む）。名前は意味の分かる英語、金額は円、選んだものは名前で返す
+window.toolLogState = function () {
+  var o = {}; try { o = JSON.parse(localStorage.getItem('liv-toolbox') || '{}'); } catch (e) {}
+  var s = o.toolDraft || {}, pn = {};
+  DATA.patterns.forEach(function (p) { pn[p.id] = p.id + ' ' + p.name; });
+  return { nayami_pattern: pn[s.pattern] || '', nayami_worry: s.worry || '',
+    nayami_factors: (s.factors || []).map(function (x) { return s.pattern + ':' + x; }), nayami_first_step: s.step ? s.pattern + ':' + s.step : '',
+    nayami_weight: s.weight == null ? '' : s.weight, nayami_biases: s.biases || [], nayami_review_days: s.review || '' };
+};
+</script>
+<script>window.toolLogLabels={"nayami_pattern":["パターン","value"],"nayami_worry":["悩み番号","value"],"nayami_factors":["状況数","count"],"nayami_first_step":["一歩","value"],"nayami_weight":["重さ","value"],"nayami_biases":["くせ数","count"],"nayami_review_days":["見直し日","value"]};</script>
+<script src="../../assets/log.js?v=93562a50" data-ga="G-SQX5MH3CRM" data-tool="test-nayami-toolbox/one" data-mode="tool"></script>
 </body>
 </html>

@@ -190,7 +190,7 @@ window.livNavSet = function(n){
     <div class="nav"><button class="btn sub" id="back">選び直す</button><span><span class="hint">選んだ悩みはすべてそのまま、次で分解します　</span><button class="btn" id="toSheet">2 選んだ悩みを分解する</button></span></div>
   </section>
 
-  <p class="note">選んだ内容は、この端末のブラウザの中だけに保存し、どこにも送りません。結果は一般的な悩みのつながりから出すもので、診断ではありません。つらさが続くときは、医療機関や公的な相談窓口に相談してください。</p>
+  <p class="note">選んだ内容は、この端末のブラウザの中だけに保存します。どんな条件で使われたかは、ツールをよくするための集計にだけ使います。個人情報は含みません。結果は一般的な悩みのつながりから出すもので、診断ではありません。つらさが続くときは、医療機関や公的な相談窓口に相談してください。</p>
 </div>
 <script>
 /*MAP-START*/
@@ -426,7 +426,8 @@ render(); $('cnt').textContent=sel.length; $('toResult').disabled=!sel.length;
   <section class="notice">
     <h2>使うときの注意</h2>
     <ul>
-      <li>選んだ内容は、この端末のブラウザの中だけに保存します。どこにも送りません。</li>
+      <li>選んだ内容の記録は、この端末のブラウザの中だけに保存します。</li>
+      <li>どんな条件で使われたかは、ツールをよくするための集計にだけ使います。個人情報は含みません（<a href="../../privacy.html">アクセス解析について</a>）。</li>
       <li>結果は、一般的な悩みのつながりから出す目安です。診断ではありません。</li>
       <li>眠れない・食べられないなど、つらさが続くときは、医療機関や公的な相談窓口に相談してください。</li>
     </ul>
@@ -475,10 +476,25 @@ body > .site-foot{flex-shrink:0}
 @media print{.site-foot{display:none!important}}
 </style>
 <footer class="site-foot">
-  <p class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></p>
-  <p>選んだ内容はどこにも送りません</p>
+  <p class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a>｜<a href="../../privacy.html">アクセス解析について</a></p>
   <p class="by">作った人：リブ ＆ 相棒（Claude）｜&copy; 2026 会社員の再起動ラボ</p>
 </footer>
 <!--FOOT-END-->
+<script>
+// アクセス解析で送る条件（site/assets/log.js が読む）。名前は意味の分かる英語、金額は円、選んだものは名前で返す
+window.toolLogState = function () {
+  var o = {}; try { o = JSON.parse(localStorage.getItem('liv-toolbox') || '{}'); } catch (e) {}
+  var d = o.checkDraft || {}, sel = d.sel || [], cat = {}, name = {}, n = {};
+  DATA.cats.forEach(function (c) { name[c.no] = c.name; });
+  DATA.worries.forEach(function (w) { cat[w.id] = w.cat; });
+  sel.forEach(function (id) { var c = name[cat[id]]; if (c) n[c] = (n[c] || 0) + 1; });
+  var tabs = { env: '物理的な理由', habit: '行動', mind: '考え方' };
+  return { nayami_count: sel.length,
+    nayami_cats: Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (c) { return c + n[c]; }),
+    nayami_worries: sel, nayami_tab: tabs[d.cur] || '', nayami_stage: d.step === 2 ? '結果' : d.step ? '選ぶ' : '' };
+};
+</script>
+<script>window.toolLogLabels={"nayami_count":["悩み数","value"],"nayami_cats":["分野","value"],"nayami_worries":["悩み","none"],"nayami_tab":["タブ","value"],"nayami_stage":["段階","value"]};</script>
+<script src="../../assets/log.js?v=93562a50" data-ga="G-SQX5MH3CRM" data-tool="test-nayami-toolbox/index" data-mode="tool"></script>
 </body>
 </html>
