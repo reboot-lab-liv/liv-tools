@@ -1,5 +1,6 @@
 {
   "base_url": "https://reboot-lab-liv.github.io/liv-tools/",
+  "ga_id": "G-SQX5MH3CRM",
   "tools": [
     {
       "slug": "nisa-simulator",
