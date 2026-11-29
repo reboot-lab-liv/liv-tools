@@ -130,6 +130,10 @@ body{display:flex;flex-direction:column;min-height:100vh;background:#f7f6f2;font
   .lnav .extra a{display:block;font-size:14px;padding:4px 0}
 }
 @media (max-width:959px){.lnav .tag{display:none}}
+/* 選び直す：選んでいたものをすべて外して、1 選ぶ に戻る（保存したレポートと振り返りは残す） */
+.lnav .reset{font:inherit;font-size:12px;color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:999px;padding:1px 10px;cursor:pointer;margin-right:auto}
+.lnav .reset:hover{background:var(--accent-soft,#e3f2eb)}
+@media (min-width:960px){.lnav .reset{display:block;width:100%;font-size:14px;padding:7px 10px;margin:0 0 14px}}
 .intro{max-width:760px;margin:0 auto;padding:0 16px}
 .intro h1{font-size:1.6rem;line-height:1.4;margin:24px 0 8px}
 .intro .lead{color:#5b6168;font-size:1rem;margin:0 0 16px}
@@ -156,7 +160,7 @@ body{display:flex;flex-direction:column;min-height:100vh;background:#f7f6f2;font
       <li data-step="3"><a href="report.html"><b>3</b><span>レポート</span><small>判定と対策を見る（自動で保存）</small></a></li>
       <li data-step="4"><a href="review.html"><b>4</b><span>振り返る</span><small>これまでの結果を時系列で見る</small></a></li>
     </ol>
-    <div class="extra"><span class="xh">ほかの道具</span><a href="patterns.html" data-x="patterns">悩みの地図と7つのパターン</a><a href="one.html" data-x="tool">1つの悩みを分解する</a></div>
+    <div class="extra"><button type="button" class="reset" id="lnavReset">↺ 選び直す</button><span class="xh">ほかの道具</span><a href="patterns.html" data-x="patterns">悩みの地図と7つのパターン</a><a href="one.html" data-x="tool">1つの悩みを分解する</a></div>
   </div>
 </nav>
 <div class="shell-main">
@@ -177,6 +181,16 @@ window.livNavSet = function(n){
   window.livNavSet(n);
   var x = has('patterns') ? 'patterns' : has('tool','one') ? 'tool' : '';
   if(x){ var a = document.querySelector('.lnav .extra a[data-x='+x+']'); if(a) a.classList.add('on'); }
+  /* 選び直す */
+  document.getElementById('lnavReset').addEventListener('click', function(){
+    if(!confirm('選んでいた悩み・状況・重さなどを、すべて外して「1 選ぶ」に戻りますか？\n（保存した結果レポートと振り返りは残ります）')) return;
+    try{
+      var o = JSON.parse(localStorage.getItem('liv-toolbox') || '{}');
+      ['checkDraft','session','handoff','toolDraft'].forEach(function(k){ delete o[k]; });
+      localStorage.setItem('liv-toolbox', JSON.stringify(o));
+    }catch(e){}
+    location.href = document.querySelector('.lnav li[data-step="1"] a').getAttribute('href');
+  });
 })();
 </script>
 <!--NAV-END-->
