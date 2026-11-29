@@ -11,12 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reboot-lab-liv.github.io/liv-tools/side-income-simulator/">
 <link rel="canonical" href="https://reboot-lab-liv.github.io/liv-tools/side-income-simulator/">
-<link rel="stylesheet" href="../../assets/style.css?v=e869c349">
+<link rel="stylesheet" href="../../assets/style.css?v=9ab1bc98">
 </head>
 <body>
-<header class="site-head">
-  <a class="brand" href="../">会社員の再起動ラボ｜ツール</a>
-</header>
+<header class="band"><div class="in"><div class="avatars"><img src="../../assets/liv.png" alt="リブ"><img src="../../assets/partner.png" alt="相棒（Claude）"></div><div class="title"><p class="t"><a href="../">会社員の再起動ラボ｜ツール</a></p><p class="sub">プログラムを書けない40代の会社員が、AI（Claude）と作った無料のツール</p><p class="by">リブ ＆ 相棒（Claude）</p></div><div class="hnav"><a class="list" href="../">← ツール一覧</a><a class="yt" href="https://www.youtube.com/watch?v=uysL-YddT5A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>YouTube で見る</a></div></div></header>
 <main>
   <h1>副業 月5万円シミュレーター（YouTube・note・X で何年かかるか）</h1>
   <p class="lead">ジャンルと、媒体ごとの週の投稿数・1本の時間を入れると、副業で月5万円に届くまでの期間を、悲観・平均・楽観で比べられます。媒体の間の送客（X から YouTube など）も計算に入れています。</p>
@@ -70,8 +68,8 @@
     try { var b = f.contentWindow.document.body; f.style.height = Math.ceil(b.getBoundingClientRect().height + parseFloat(getComputedStyle(b).marginTop) + parseFloat(getComputedStyle(b).marginBottom)) + 16 + 'px'; } catch (e) {}
   }
   f.addEventListener('load', function () {
-    // ページにフッターがあるので、ツールの中のフッターは隠す（tool.html を直接開いたときは出る）
-    try { var st = f.contentWindow.document.createElement('style'); st.textContent = 'footer.brand{display:none!important}'; f.contentWindow.document.head.appendChild(st); } catch (e) {}
+    // ページに帯とフッターがあるので、ツールの中の帯とフッターは隠す（tool.html を直接開いたときは出る）
+    try { var st = f.contentWindow.document.createElement('style'); st.textContent = 'footer.brand,header.brand{display:none!important}'; f.contentWindow.document.head.appendChild(st); } catch (e) {}
     fit();
     try { new ResizeObserver(fit).observe(f.contentWindow.document.body); } catch (e) { setInterval(fit, 1000); }
   });

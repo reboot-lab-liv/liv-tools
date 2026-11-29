@@ -57,3 +57,20 @@ h2 { font-size: 1.15rem; margin: 32px 0 8px; border-left: 4px solid var(--accent
 .site-foot .links a { color: #fff; font-weight: 700; text-decoration: none; margin: 0 6px; }
 .site-foot .links a:hover { text-decoration: underline; }
 .site-foot .by { opacity: .8; }
+
+/* 全ページ共通の青い帯（アイコンつき）。ツールの中の帯と同じ形 */
+.band { background: linear-gradient(120deg, #0f1b3d, #1f3b8a); color: #fff; padding: 14px 16px; }
+.band .in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.band .avatars { display: flex; }
+.band .avatars img { width: 48px; height: 48px; border-radius: 50%; background: #fff; object-fit: cover; object-position: top; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.band .avatars img + img { margin-left: -10px; }
+.band .t { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: .02em; }
+.band .t a { color: #fff; text-decoration: none; }
+.band .sub { margin: 2px 0 0; font-size: .82rem; opacity: .85; }
+.band .by { margin: 3px 0 0; font-size: .75rem; opacity: .92; font-weight: 700; }
+.band .hnav { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.band .list { display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 700; font-size: .9em; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); }
+.band .list:hover { background: rgba(255,255,255,.12); }
+.band .yt { display: inline-flex; align-items: center; gap: 8px; background: #ff0033; color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; padding: 8px 15px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.band .yt svg { width: 18px; height: 18px; }
+@media (max-width: 700px) { .band .hnav { margin-left: 0; } }

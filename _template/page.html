@@ -13,9 +13,7 @@
 <link rel="stylesheet" href="../assets/style.css?v={{CSS_VER}}">
 </head>
 <body>
-<header class="site-head">
-  <a class="brand" href="../">会社員の再起動ラボ｜ツール</a>
-</header>
+{{HEADER}}
 <main>
   <h1>{{TITLE}}</h1>
   <p class="lead">{{DESCRIPTION}}</p>
@@ -61,8 +59,8 @@
     try { var b = f.contentWindow.document.body; f.style.height = Math.ceil(b.getBoundingClientRect().height + parseFloat(getComputedStyle(b).marginTop) + parseFloat(getComputedStyle(b).marginBottom)) + 16 + 'px'; } catch (e) {}
   }
   f.addEventListener('load', function () {
-    // ページにフッターがあるので、ツールの中のフッターは隠す（tool.html を直接開いたときは出る）
-    try { var st = f.contentWindow.document.createElement('style'); st.textContent = 'footer.brand{display:none!important}'; f.contentWindow.document.head.appendChild(st); } catch (e) {}
+    // ページに帯とフッターがあるので、ツールの中の帯とフッターは隠す（tool.html を直接開いたときは出る）
+    try { var st = f.contentWindow.document.createElement('style'); st.textContent = 'footer.brand,header.brand{display:none!important}'; f.contentWindow.document.head.appendChild(st); } catch (e) {}
     fit();
     try { new ResizeObserver(fit).observe(f.contentWindow.document.body); } catch (e) { setInterval(fit, 1000); }
   });
