@@ -189,7 +189,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
   <aside id="side"></aside>
   <main id="main"></main>
 </div>
-<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>入れた数字はどこにも送りません<br>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
+<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
 
 <script>
 "use strict";
@@ -710,5 +710,32 @@ document.addEventListener("click", e => {
 });
 full();
 </script>
+<script>
+// アクセス解析で送る条件（site/assets/log.js が読む）。名前は意味の分かる英語、金額は円、選んだものは名前で返す
+window.toolLogState = function () {
+  var ids = PIDS.filter(function (id) { return S.mix[id]; });
+  // 媒体ごとの量。例：YouTube 1本x360分+ショート3x60
+  var plan = ids.map(function (id) {
+    var p = P[id];
+    return p.name + ' ' + p.week + '本x' + p.mins + '分' + (p.sh && p.sh.on ? '+ショート' + p.sh.week + 'x' + p.sh.mins : '') + (p.sale && p.sale.on ? '+販売' : '');
+  });
+  // くわしい設定のうち、初めの値から変えたもの（例：note.sale.price）
+  var changed = [], basic = { week: 1, mins: 1, 'sh.on': 1, 'sh.week': 1, 'sh.mins': 1, 'sale.on': 1 };
+  PIDS.forEach(function (id) {
+    (function walk(a, b, path) {
+      Object.keys(a).forEach(function (k) {
+        var q = path ? path + '.' + k : k;
+        if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) { if (b[k]) walk(a[k], b[k], q); }
+        else if ((typeof a[k] === 'number' || typeof a[k] === 'boolean') && !basic[q] && a[k] !== b[k]) changed.push(id + '.' + q);
+      });
+    })(PDEF[id], P[id], '');
+  });
+  return { target_monthly: S.target, side_genre: GENRES[S.genre] ? GENRES[S.genre].name : S.genre,
+    side_view: S.tab === 'mix' ? '組み合わせ' : P[S.tab].name, side_scenario: SCN[S.sc].label,
+    side_media: ids.map(function (id) { return P[id].name; }), side_plan: plan, side_changed: changed };
+};
+</script>
+<script>window.toolLogLabels={"target_monthly":["目標月","value"],"side_genre":["ジャンル","value"],"side_view":["画面","value"],"side_scenario":["見通し","value"],"side_media":["媒体","value"],"side_plan":["量","value"],"side_changed":["変更","count"]};</script>
+<script src="../assets/log.js?v=93562a50" data-ga="G-SQX5MH3CRM" data-tool="side-income-simulator" data-mode="tool"></script>
 </body>
 </html>
