@@ -47,8 +47,10 @@ a{color:var(--accent)}
 <style>
 /* 共通の青い帯（公開のサイトの .band と同じ形）と、使う順番のナビ。スマホは上の帯、広い画面はヘッダーとフッターの間の左の列 */
 :root{--lnav-h:84px}
-body{display:flex;flex-direction:column;min-height:100vh}
-.shell{flex:1 0 auto;width:100%}
+body{display:flex;flex-direction:column;min-height:100vh;background:#f7f6f2;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;line-height:1.8}
+@media (prefers-color-scheme:dark){body{background:#16181b}}
+/* ツールの枠：公開のページの .tool と同じ（白い面、線、角の丸み）。中の背景はツールと同じ */
+.shell{flex:1 0 auto;margin:8px 16px 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:clip}
 .band{background:linear-gradient(120deg,#0f1b3d,#1f3b8a);color:#fff;padding:14px 16px}
 .band .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .band .avatars{display:flex}
@@ -82,7 +84,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .lnav li.on a b{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (min-width:960px){
   :root{--lnav-h:0px}
-  .shell{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch}
+  .shell{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:stretch;width:min(1200px,calc(100vw - 48px));margin:8px auto 0}
   .lnav{position:static;border-bottom:0;border-right:1px solid var(--line)}
   .lnav-in{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:22px 16px}
   .lnav .brand2{display:block;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;margin:0 0 4px}
@@ -97,9 +99,10 @@ body{display:flex;flex-direction:column;min-height:100vh}
   .lnav .extra a{display:block;font-size:14px;padding:4px 0}
 }
 @media (max-width:959px){.lnav .tag{display:none}}
-.intro{max-width:760px;margin:0 auto;padding:22px 16px 6px}
-.intro h1{font-size:1.55rem;line-height:1.4;margin:0 0 6px}
-.intro .lead{color:var(--muted);font-size:15px;margin:0 0 4px}
+.intro{max-width:760px;margin:0 auto;padding:0 16px}
+.intro h1{font-size:1.6rem;line-height:1.4;margin:24px 0 8px}
+.intro .lead{color:#5b6168;font-size:1rem;margin:0 0 16px}
+@media (prefers-color-scheme:dark){.intro .lead{color:#a3a8ae}}
 @media print{.intro{display:none}}
 @media print{.band,.lnav{display:none!important}.shell{display:block!important}}
 </style>
@@ -220,9 +223,22 @@ $('go').onclick=function(){
 <!--FOOT-START-->
 </div>
 </div>
+
 <style>
 /* 共通のフッター（公開のサイトの .site-foot と同じ青い帯） */
-.site-foot{background:linear-gradient(120deg,#0f1b3d,#1f3b8a);color:rgba(255,255,255,.85);text-align:center;font-size:13px;line-height:1.9;padding:22px 16px}
+.site-foot{margin-top:48px;background:linear-gradient(120deg,#0f1b3d,#1f3b8a);color:rgba(255,255,255,.85);text-align:center;font-size:.82rem;line-height:1.9;padding:22px 16px}
+/* ツールの下の説明（公開のページの main と同じ形） */
+.outro{max-width:760px;margin:0 auto;padding:0 16px;color:#1f2328}
+.outro h2{font-size:1.15rem;margin:32px 0 8px;border-left:4px solid #2f6f5e;padding-left:8px}
+.outro ul,.outro ol{padding-left:1.2em}
+.outro .rec-links{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+.outro .rec{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#1f2328;background:#fff;border:1px solid #dcdad3;border-left:5px solid var(--c);border-radius:8px;padding:10px 14px;line-height:1.5}
+.outro .rec .k{font-size:.8rem;font-weight:700;color:var(--c)}
+.outro .rec .k::after{content:" ↗"}
+.outro .rec .t{font-size:.92rem}
+.outro .rec.yt{--c:#e0002b}.outro .rec.note{--c:#2a9d6f}
+@media (prefers-color-scheme:dark){.outro{color:#e8e6e1}.outro .rec{background:#1f2226;border-color:#33373c;color:#e8e6e1}}
+@media print{.outro{display:none!important}}
 .site-foot p{margin:0}
 .site-foot .links a{color:#fff;font-weight:700;text-decoration:none;margin:0 6px}
 .site-foot .links a:hover{text-decoration:underline}
