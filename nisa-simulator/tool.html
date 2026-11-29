@@ -203,7 +203,7 @@
   </main>
 </div>
 
-<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>入れた数字はどこにも送りません<br>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
+<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
 
 <script>
 const LIMIT = 18000000;       // 生涯の上限
@@ -371,5 +371,15 @@ function drawChart(labels, dataTotal, dataPrincipal, dataWithdrawn) {
 document.querySelectorAll("input[type=range]").forEach(el => el.addEventListener("input", calc));
 calc();
 </script>
+<script>
+// アクセス解析で送る条件（site/assets/log.js が読む）。名前は意味の分かる英語、金額は円、選んだものは名前で返す
+window.toolLogState = function () {
+  var v = function (id) { return Number(document.getElementById(id).value); };
+  return { monthly_saving: v('monthly'), return_rate: v('rate'), start_year: v('startYear'), age: v('startAge'),
+    withdraw_age: v('pensionAge'), monthly_withdraw: v('withdraw') };
+};
+</script>
+<script>window.toolLogLabels={"monthly_saving":["積立月","value"],"return_rate":["利回り","value"],"start_year":["開始年","value"],"age":["年齢","value"],"withdraw_age":["取崩開始","value"],"monthly_withdraw":["取崩月","value"]};</script>
+<script src="../assets/log.js?v=93562a50" data-ga="G-SQX5MH3CRM" data-tool="nisa-simulator" data-mode="tool"></script>
 </body>
 </html>
