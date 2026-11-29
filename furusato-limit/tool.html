@@ -115,7 +115,7 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="lead">年収と家族構成から、全額控除される寄付の上限の<strong>目安</strong>を出し、今年すでに寄付した分を引いて、あといくら寄付できるかを見ます。カテゴリ別・価格帯別に返礼品を探して選びながら、あといくら寄付できるかを確かめられます。入れた数字はこのページの中だけで計算し、どこにも送りません。</p>
+  <p class="lead">年収と家族構成から、全額控除される寄付の上限の<strong>目安</strong>を出し、今年すでに寄付した分を引いて、あといくら寄付できるかを見ます。カテゴリ別・価格帯別に返礼品を探して選びながら、あといくら寄付できるかを確かめられます。入れた数字はこのページの中だけで計算します。</p>
 
   <div class="grid">
     <div class="card">
@@ -464,6 +464,24 @@ addDonation(0); // 例：寄付済みは0円から
 buildCatTable();
 update();
 </script>
-<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>入れた数字はどこにも送りません<br>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
+<footer class="brand"><div class="links"><a href="https://www.youtube.com/@reboot-lab-liv" target="_blank" rel="noopener">YouTube</a>｜<a href="https://note.com/reboot_lab_liv" target="_blank" rel="noopener">note</a>｜<a href="https://x.com/rebootlabliv" target="_blank" rel="noopener">X</a></div>&copy; 2026 会社員の再起動ラボ（リブ）</footer>
+<script>
+// アクセス解析で送る条件（site/assets/log.js が読む）。名前は意味の分かる英語、金額は円、選んだものは名前で返す
+window.toolLogState = function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = Array.prototype.slice.call(document.querySelectorAll('#catTable td.sel'));
+  return {
+    income_year: Number($('income').value) * 10000,               // 年収（万円の欄を円に）
+    furu_spouse: $('spouse').value === '1' ? 'あり' : 'なし',      // 配偶者控除
+    furu_koko: Number($('koko').value) || 0, furu_daigaku: Number($('daigaku').value) || 0,
+    furu_donated: totalDone(),                                     // 寄付済みの合計
+    furu_picked: sel.reduce(function (a, td) { return a + (Number(td.querySelector('input.camt').value) || 0); }, 0),
+    furu_picks: sel.map(function (td) { return td.parentNode.cells[0].textContent + BANDS[Number(td.dataset.band)][2]; }),
+    furu_combo: comboOn >= 0 && combos[comboOn] ? combos[comboOn].ttl : ''
+  };
+};
+</script>
+<script>window.toolLogLabels={"income_year":["年収","value"],"furu_spouse":["配偶者","value"],"furu_koko":["高校生","value"],"furu_daigaku":["大学生","value"],"furu_donated":["寄付済","value"],"furu_picked":["選択計","value"],"furu_picks":["選んだ枠","value"],"furu_combo":["組合せ","value"]};</script>
+<script src="../assets/log.js?v=93562a50" data-ga="G-SQX5MH3CRM" data-tool="furusato-limit" data-mode="tool"></script>
 </body>
 </html>
