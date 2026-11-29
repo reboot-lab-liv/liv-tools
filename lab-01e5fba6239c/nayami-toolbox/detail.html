@@ -2,50 +2,44 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>振り返り</title>
+<title>悩みを分解する</title>
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#d9dee7;--accent:#2a7d5f;--accent-soft:#e3f2eb;
-  --env:#3b6fd8;--habit:#2a7d5f;--mind:#a23b72;--can:#2a7d5f;--part:#b7791f;--cannot:#8a94a6}
+  --env:#3b6fd8;--habit:#2a7d5f;--mind:#a23b72}
 @media (prefers-color-scheme:dark){:root{--bg:#11151d;--card:#1a202b;--ink:#e7ebf2;--muted:#9aa4b5;--line:#2e3646;--accent:#4fc59a;--accent-soft:#173a2e;
-  --env:#7fa4ff;--habit:#4fc59a;--mind:#e07ab0;--can:#4fc59a;--part:#e7ac4f;--cannot:#7d8799}}
+  --env:#7fa4ff;--habit:#4fc59a;--mind:#e07ab0}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 80px}
 h1{font-size:22px;margin:8px 0 4px}
 .lead{color:var(--muted);font-size:14px;margin:0 0 12px}
 section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
-h2{font-size:17px;margin:0 0 8px}
-h3{font-size:14.5px;margin:14px 0 4px}
-.hint{color:var(--muted);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.kpi b{display:block;font-size:22px}
-.kpi span{font-size:12.5px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
-.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line)}
-.stack span{display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}
-.legend{font-size:12.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.prow{display:grid;grid-template-columns:11em 1fr 2.5em;gap:8px;align-items:center;font-size:13.5px;margin:3px 0}
-.prow .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
-.prow .bar span{display:block;height:100%}
-.prow .v{text-align:right;color:var(--muted);font-size:12.5px}
-.item{display:grid;grid-template-columns:6.5em 1fr auto;gap:10px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
-.item .d{font-size:12.5px;color:var(--muted)}
-.item .pt{display:inline-block;font-size:12px;color:#fff;background:var(--g);border-radius:999px;padding:0 9px;margin-bottom:2px}
-.item .s{font-size:13.5px;color:var(--muted)}
-.dn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap}
-.dn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.insight{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px;margin:6px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-button.btn,label.btn{font:inherit;font-size:14px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
-.sub{background:transparent!important;color:var(--accent)!important}
-.del{background:transparent!important;border-color:var(--line)!important;color:var(--muted)!important}
+h2{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+h2 .no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 8px}
+.pblock{border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;padding:10px 12px;margin:10px 0}
+.pblock .pt{font-weight:700}
+.pblock .pt small{font-weight:400;color:var(--muted);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.chips span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 9px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:14.5px;line-height:1.5}
+.opts label.on{border-color:var(--g,var(--accent));background:var(--accent-soft)}
+.opts input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;min-width:2.4em}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.checks small{display:block;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+button.btn,a.btn{font:inherit;font-size:14px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none}
 a{color:var(--accent)}
-.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-size:14px}
 .note{font-size:12px;color:var(--muted);margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -90,7 +84,7 @@ a{color:var(--accent)}
 @media (max-width:959px){.lnav .tag{display:none}}
 @media print{.site-head,.lnav{display:none!important}body{padding-left:0!important}}
 </style>
-<header class="site-head"><a href="../">会社員の再起動ラボ｜ツール</a></header>
+<header class="site-head"><a href="../">会社員の再起動ラボ｜テスト用の一覧</a></header>
 <nav class="lnav" aria-label="使う順番">
   <div class="lnav-in">
     <a class="brand" href="index.html">悩みの道具箱</a>
@@ -122,153 +116,77 @@ window.livNavSet = function(n){
 </script>
 <!--NAV-END-->
 <div class="wrap">
-  <h1>振り返り</h1>
-  <p class="lead">結果レポートと、1つずつ分解した悩みを、時間の流れで振り返ります。細かな入力はいりません。見直す日に、一歩ができたかだけ押してください。</p>
+  <h1>悩みを分解する</h1>
+  <p class="lead">悩みチェックで選んだ悩みを、そのまま分解します。パターンごとに当てはまる状況を選び、最後にいまの重さを選ぶと、結果レポートが出ます。</p>
   <div id="body"></div>
-
-  <section class="card">
-    <h2>次の悩みへ</h2>
-    <p class="hint" style="margin:0 0 8px">もう一度悩みチェックをすると、前回から減った悩み・増えた悩みが分かります。</p>
-    <a class="go" href="index.html">1 悩みチェックへ</a>
-  </section>
-
-  <section class="card">
-    <h2>データ</h2>
-    <p class="hint" style="margin:0 0 8px">記録は、この端末のブラウザの中だけにあります。どこにも送りません。別の端末に移すときや控えには、ファイルに書き出してください。</p>
-    <div class="actions">
-      <button class="btn" id="export" type="button">ファイルに書き出す</button>
-      <label class="btn sub">ファイルを読み込む<input type="file" id="import" accept="application/json" hidden></label>
-      <button class="btn del" id="wipe" type="button">ぜんぶ消す</button>
-    </div>
-  </section>
-  <p class="note">集計は、選んだものを数えたものです。診断ではありません。つらさが続くときは、医療機関や公的な相談窓口に相談してください。</p>
+  <p class="note">選んだ内容は、この端末のブラウザの中だけに保存し、どこにも送りません。</p>
 </div>
+<div class="toast" id="toast"></div>
 <script>
 /*DATA-START*/var DATA = {"cats": [{"no": 1, "name": "仕事・やりがい"}, {"no": 2, "name": "AI と仕事の変化"}, {"no": 3, "name": "お金・家計"}, {"no": 4, "name": "老後・将来"}, {"no": 5, "name": "副業・稼ぐこと"}, {"no": 6, "name": "時間・生活リズム"}, {"no": 7, "name": "行動・習慣（続かない）"}, {"no": 8, "name": "自己評価・自信"}, {"no": 9, "name": "人間関係（職場・友人）"}, {"no": 10, "name": "家族・パートナー"}, {"no": 11, "name": "体・心の調子"}, {"no": 12, "name": "学び・スキル"}, {"no": 13, "name": "生きがい・人生の意味"}, {"no": 14, "name": "情報・SNS 疲れ"}], "worries": [{"id": "1-01", "cat": 1, "text": "仕事にやりがいを感じない", "p": "P3"}, {"id": "1-02", "cat": 1, "text": "何のために働いているのか分からない", "p": "P3"}, {"id": "1-03", "cat": 1, "text": "毎日同じことの繰り返しで飽きた", "p": "P3"}, {"id": "1-04", "cat": 1, "text": "頑張っても評価されない", "p": "P3"}, {"id": "1-05", "cat": 1, "text": "会議と調整ばかりで、手を動かす仕事がない", "p": "P3"}, {"id": "1-06", "cat": 1, "text": "今の会社にあと20年いる自分が想像できない", "p": "P3"}, {"id": "1-07", "cat": 1, "text": "転職したいが、40代では遅い気がする", "p": "P3"}, {"id": "1-08", "cat": 1, "text": "自分の市場価値が分からない", "p": "P3"}, {"id": "1-09", "cat": 1, "text": "仕事ができる若手に追い抜かれそうで怖い", "p": "P3"}, {"id": "1-10", "cat": 1, "text": "日曜の夜になると憂うつになる", "p": "P3"}, {"id": "2-01", "cat": 2, "text": "AI に仕事を奪われるのではないか", "p": "P6"}, {"id": "2-02", "cat": 2, "text": "AI のニュースが多すぎて追いつけない", "p": "P6"}, {"id": "2-03", "cat": 2, "text": "AI を使ってみたいが、何に使えばいいか分からない", "p": "P6"}, {"id": "2-04", "cat": 2, "text": "ChatGPT を触ったが、すぐ飽きた", "p": "P6"}, {"id": "2-05", "cat": 2, "text": "若い人ほど AI を使いこなしていて焦る", "p": "P6"}, {"id": "2-06", "cat": 2, "text": "会社で AI が禁止・制限されていて試せない", "p": "P6"}, {"id": "2-07", "cat": 2, "text": "AI の答えをどこまで信じていいか分からない", "p": "P6"}, {"id": "2-08", "cat": 2, "text": "有料版にお金を払う価値があるか分からない", "p": "P6"}, {"id": "2-09", "cat": 2, "text": "プログラムが書けないと AI は使いこなせない気がする", "p": "P6"}, {"id": "2-10", "cat": 2, "text": "AI に頼ると自分で考えられなくなりそう", "p": "P6"}, {"id": "3-01", "cat": 3, "text": "給料が上がらない", "p": "P1"}, {"id": "3-02", "cat": 3, "text": "物価が上がって、生活が苦しくなってきた", "p": "P1"}, {"id": "3-03", "cat": 3, "text": "貯金が思うように増えない", "p": "P1"}, {"id": "3-04", "cat": 3, "text": "何にお金を使っているのか分からない", "p": "P1"}, {"id": "3-05", "cat": 3, "text": "家計簿が続かない", "p": "P1"}, {"id": "3-06", "cat": 3, "text": "固定費を見直したいが、面倒で手が付かない", "p": "P1"}, {"id": "3-07", "cat": 3, "text": "投資を始めたが、下がると不安になる", "p": "P1"}, {"id": "3-08", "cat": 3, "text": "新NISA の枠をどう使えばいいか迷う", "p": "P1"}, {"id": "3-09", "cat": 3, "text": "ふるさと納税・税金の仕組みがよく分からない", "p": "P1"}, {"id": "3-10", "cat": 3, "text": "お金の話を誰にも相談できない", "p": "P5"}, {"id": "4-01", "cat": 4, "text": "老後にいくら必要なのか分からない", "p": "P1"}, {"id": "4-02", "cat": 4, "text": "年金だけで暮らせるのか不安", "p": "P1"}, {"id": "4-03", "cat": 4, "text": "定年後に何をしているか想像できない", "p": "P1"}, {"id": "4-04", "cat": 4, "text": "50代・60代で働ける場所があるか不安", "p": "P1"}, {"id": "4-05", "cat": 4, "text": "役職定年や給料が下がる時期が怖い", "p": "P1"}, {"id": "4-06", "cat": 4, "text": "親の介護が始まったらどうなるか不安", "p": "P1"}, {"id": "4-07", "cat": 4, "text": "人生の後半をどう過ごしたいのか分からない", "p": "P1"}, {"id": "4-08", "cat": 4, "text": "「もう人生の折り返しを過ぎた」と感じる", "p": "P1"}, {"id": "4-09", "cat": 4, "text": "FIRE やアーリーリタイアに憧れるが、現実味がない", "p": "P1"}, {"id": "4-10", "cat": 4, "text": "将来の不安がぼんやりしていて、何から考えればいいか分からない", "p": "P1"}, {"id": "5-01", "cat": 5, "text": "副業を始めたいが、何から始めればいいか分からない", "p": "P1"}, {"id": "5-02", "cat": 5, "text": "副業を始めたが、1円も稼げない", "p": "P2"}, {"id": "5-03", "cat": 5, "text": "自分には売れるスキルがない", "p": "P2"}, {"id": "5-04", "cat": 5, "text": "副業の情報は怪しいものが多くて信じられない", "p": "P2"}, {"id": "5-05", "cat": 5, "text": "本業で疲れて、副業の時間が取れない", "p": "P2"}, {"id": "5-06", "cat": 5, "text": "ブログ・動画・せどり、どれが自分に合うか分からない", "p": "P1"}, {"id": "5-07", "cat": 5, "text": "時給にすると割に合わない気がする", "p": "P2"}, {"id": "5-08", "cat": 5, "text": "顔出しや実名なしで発信できるか不安", "p": "P2"}, {"id": "5-09", "cat": 5, "text": "稼いでいる人と比べて落ち込む", "p": "P4"}, {"id": "5-10", "cat": 5, "text": "副業にお金をかけて回収できるか不安", "p": "P2"}, {"id": "6-01", "cat": 6, "text": "平日は仕事で終わり、自分の時間がない", "p": "P2"}, {"id": "6-02", "cat": 6, "text": "休日をだらだら過ごして後悔する", "p": "P2"}, {"id": "6-03", "cat": 6, "text": "夜にスマホを見て寝るのが遅くなる", "p": "P2"}, {"id": "6-04", "cat": 6, "text": "朝活に憧れるが、起きられない", "p": "P2"}, {"id": "6-05", "cat": 6, "text": "通勤時間がもったいない", "p": "P2"}, {"id": "6-06", "cat": 6, "text": "やることが多すぎて、何も進まない", "p": "P2"}, {"id": "6-07", "cat": 6, "text": "時間を何に使っているのか分からない", "p": "P2"}, {"id": "6-08", "cat": 6, "text": "家事と雑用で休日が終わる", "p": "P2"}, {"id": "6-09", "cat": 6, "text": "趣味の時間を取ると罪悪感がある", "p": "P5"}, {"id": "6-10", "cat": 6, "text": "1週間があっという間に過ぎる", "p": "P2"}, {"id": "7-01", "cat": 7, "text": "何を始めても続かない", "p": "P2"}, {"id": "7-02", "cat": 7, "text": "三日坊主を何度も繰り返している", "p": "P2"}, {"id": "7-03", "cat": 7, "text": "やる気が出るのを待ってしまう", "p": "P2"}, {"id": "7-04", "cat": 7, "text": "最初の一歩が重くて始められない", "p": "P2"}, {"id": "7-05", "cat": 7, "text": "完璧にやろうとして手が止まる", "p": "P2"}, {"id": "7-06", "cat": 7, "text": "計画を立てるだけで満足してしまう", "p": "P2"}, {"id": "7-07", "cat": 7, "text": "一度休むと、そのままやめてしまう", "p": "P2"}, {"id": "7-08", "cat": 7, "text": "目標を立てても、すぐ忘れる", "p": "P2"}, {"id": "7-09", "cat": 7, "text": "1人だと誰にも見られていなくて続かない", "p": "P2"}, {"id": "7-10", "cat": 7, "text": "情報を集めるだけで、行動に移せない", "p": "P2"}, {"id": "8-01", "cat": 8, "text": "続かない自分が嫌になる", "p": "P2"}, {"id": "8-02", "cat": 8, "text": "自分は意志が弱いと思い込んでいる", "p": "P2"}, {"id": "8-03", "cat": 8, "text": "何者にもなれなかったと感じる", "p": "P3"}, {"id": "8-04", "cat": 8, "text": "同世代の活躍を見て焦る", "p": "P4"}, {"id": "8-05", "cat": 8, "text": "失敗するのが怖くて挑戦できない", "p": "P2"}, {"id": "8-06", "cat": 8, "text": "自分の強みが分からない", "p": "P2"}, {"id": "8-07", "cat": 8, "text": "人の目が気になって発信できない", "p": "P2"}, {"id": "8-08", "cat": 8, "text": "褒められても素直に受け取れない", "p": "P2"}, {"id": "8-09", "cat": 8, "text": "「今さら」と思って新しいことを諦める", "p": "P2"}, {"id": "8-10", "cat": 8, "text": "過去の選択を後悔し続けている", "p": "P3"}, {"id": "9-01", "cat": 9, "text": "職場の人間関係に疲れる", "p": "P5"}, {"id": "9-02", "cat": 9, "text": "上司と合わない", "p": "P5"}, {"id": "9-03", "cat": 9, "text": "相談できる相手がいない", "p": "P5"}, {"id": "9-04", "cat": 9, "text": "友人と疎遠になった", "p": "P5"}, {"id": "9-05", "cat": 9, "text": "年下とどう話せばいいか分からない", "p": "P5"}, {"id": "9-06", "cat": 9, "text": "飲み会や付き合いが負担", "p": "P5"}, {"id": "9-07", "cat": 9, "text": "頼まれると断れない", "p": "P5"}, {"id": "9-08", "cat": 9, "text": "人に弱みを見せられない", "p": "P5"}, {"id": "9-09", "cat": 9, "text": "会社の外に知り合いがいない", "p": "P5"}, {"id": "9-10", "cat": 9, "text": "人と比べて自分の立場が気になる", "p": "P4"}, {"id": "10-01", "cat": 10, "text": "家族との会話が減った", "p": "P5"}, {"id": "10-02", "cat": 10, "text": "自分の挑戦を家族に言い出せない", "p": "P5"}, {"id": "10-03", "cat": 10, "text": "教育費がいくらかかるか不安", "p": "P5"}, {"id": "10-04", "cat": 10, "text": "独身のまま老後を迎えるのが不安", "p": "P1"}, {"id": "10-05", "cat": 10, "text": "家族のために自分のことを後回しにしている", "p": "P5"}, {"id": "10-06", "cat": 10, "text": "住宅ローンが重い", "p": "P5"}, {"id": "10-07", "cat": 10, "text": "家に自分の居場所がないと感じる", "p": "P5"}, {"id": "10-08", "cat": 10, "text": "親との関係や実家のことが気になる", "p": "P5"}, {"id": "10-09", "cat": 10, "text": "パートナーとお金の価値観が合わない", "p": "P5"}, {"id": "10-10", "cat": 10, "text": "家族の将来まで背負うのが重い", "p": "P5"}, {"id": "11-01", "cat": 11, "text": "疲れが取れにくくなった", "p": "P7"}, {"id": "11-02", "cat": 11, "text": "体力が落ちたと感じる", "p": "P7"}, {"id": "11-03", "cat": 11, "text": "運動しようと思っても続かない", "p": "P7"}, {"id": "11-04", "cat": 11, "text": "よく眠れない", "p": "P7"}, {"id": "11-05", "cat": 11, "text": "なんとなく気分が晴れない日が多い", "p": "P7"}, {"id": "11-06", "cat": 11, "text": "体型が変わってきた", "p": "P7"}, {"id": "11-07", "cat": 11, "text": "健康診断の結果が気になる", "p": "P7"}, {"id": "11-08", "cat": 11, "text": "ストレスの発散方法がない", "p": "P7"}, {"id": "11-09", "cat": 11, "text": "休んでも疲れが取れない", "p": "P7"}, {"id": "11-10", "cat": 11, "text": "年齢を感じて気持ちが沈む", "p": "P7"}, {"id": "12-01", "cat": 12, "text": "何を学べばいいか分からない", "p": "P6"}, {"id": "12-02", "cat": 12, "text": "資格を取っても役に立つか分からない", "p": "P6"}, {"id": "12-03", "cat": 12, "text": "本を買っても読まない", "p": "P6"}, {"id": "12-04", "cat": 12, "text": "勉強しても覚えられなくなった", "p": "P6"}, {"id": "12-05", "cat": 12, "text": "学び直し（リスキリング）は今さら遅い気がする", "p": "P6"}, {"id": "12-06", "cat": 12, "text": "英語をやり直したいが続かない", "p": "P6"}, {"id": "12-07", "cat": 12, "text": "パソコン・Excel が人並みにしか使えない", "p": "P6"}, {"id": "12-08", "cat": 12, "text": "オンライン講座を買って満足してしまう", "p": "P6"}, {"id": "12-09", "cat": 12, "text": "学んだことを仕事や副業に生かせない", "p": "P6"}, {"id": "12-10", "cat": 12, "text": "プログラミングに興味はあるが、難しそう", "p": "P6"}, {"id": "13-01", "cat": 13, "text": "本当にやりたいことが分からない", "p": "P3"}, {"id": "13-02", "cat": 13, "text": "夢中になれるものがない", "p": "P3"}, {"id": "13-03", "cat": 13, "text": "このままの人生でいいのか分からない", "p": "P3"}, {"id": "13-04", "cat": 13, "text": "若い頃の夢を諦めたことを引きずっている", "p": "P3"}, {"id": "13-05", "cat": 13, "text": "毎日がなんとなく過ぎていく", "p": "P3"}, {"id": "13-06", "cat": 13, "text": "何かを作ったり残したりしたい", "p": "P3"}, {"id": "13-07", "cat": 13, "text": "会社以外の肩書きが欲しい", "p": "P3"}, {"id": "13-08", "cat": 13, "text": "お金より「選べる状態」が欲しい", "p": "P3"}, {"id": "13-09", "cat": 13, "text": "人の役に立っている実感がない", "p": "P3"}, {"id": "13-10", "cat": 13, "text": "「中年の危機」のような焦りがある", "p": "P3"}, {"id": "14-01", "cat": 14, "text": "SNS で他人の成功を見て落ち込む", "p": "P4"}, {"id": "14-02", "cat": 14, "text": "情報が多すぎて、何を信じればいいか分からない", "p": "P4"}, {"id": "14-03", "cat": 14, "text": "「〜しないと損」という話に振り回される", "p": "P4"}, {"id": "14-04", "cat": 14, "text": "YouTube を見て勉強した気になる", "p": "P4"}, {"id": "14-05", "cat": 14, "text": "スマホを見る時間が長すぎる", "p": "P4"}, {"id": "14-06", "cat": 14, "text": "ノウハウを集めても、自分に合うか分からない", "p": "P4"}, {"id": "14-07", "cat": 14, "text": "ニュースを見ると不安ばかり増える", "p": "P4"}, {"id": "14-08", "cat": 14, "text": "発信したいが、反応がないと落ち込みそう", "p": "P4"}, {"id": "14-09", "cat": 14, "text": "比べる相手がいつも上の人になる", "p": "P4"}, {"id": "14-10", "cat": 14, "text": "情報を集めるのをやめられない", "p": "P4"}], "links": [{"id": "L-01", "from": 2, "to": 1, "how": "AI で仕事が変わると思うと、今の仕事の先が見えなくなる", "a": "2-01", "b": "1-06"}, {"id": "L-02", "from": 2, "to": 12, "how": "使いこなせない焦りが、学ばなきゃに変わる", "a": "2-09", "b": "12-10"}, {"id": "L-03", "from": 1, "to": 3, "how": "評価されない・上がらないが、お金の不安になる", "a": "1-04", "b": "3-01"}, {"id": "L-04", "from": 1, "to": 12, "how": "市場価値が分からず、学び直しを考える", "a": "1-08", "b": "12-01"}, {"id": "L-05", "from": 1, "to": 13, "how": "何のために働くのかが、人生でやりたいことの問いになる", "a": "1-02", "b": "13-01"}, {"id": "L-06", "from": 9, "to": 1, "how": "人間関係の疲れが、仕事のやりがいを下げる", "a": "9-01", "b": "1-01"}, {"id": "L-07", "from": 9, "to": 7, "how": "相談相手がいないと、1人で続けられない", "a": "9-03", "b": "7-09"}, {"id": "L-08", "from": 10, "to": 3, "how": "家族にかかるお金が、貯金の不安になる", "a": "10-03", "b": "3-03"}, {"id": "L-09", "from": 10, "to": 6, "how": "家族のために、自分の時間を後回しにする", "a": "10-05", "b": "6-09"}, {"id": "L-10", "from": 3, "to": 4, "how": "貯金が増えないと、老後が不安になる", "a": "3-03", "b": "4-01"}, {"id": "L-11", "from": 3, "to": 14, "how": "お金の不安から「しないと損」の情報に振り回される", "a": "3-08", "b": "14-03"}, {"id": "L-12", "from": 4, "to": 5, "how": "将来の不安から、副業で稼ぎたいと思う", "a": "4-10", "b": "5-01"}, {"id": "L-13", "from": 4, "to": 13, "how": "定年後の自分が想像できず、会社以外の何かが欲しくなる", "a": "4-03", "b": "13-07"}, {"id": "L-14", "from": 11, "to": 6, "how": "疲れが取れず、平日の夜が使えない", "a": "11-01", "b": "6-01"}, {"id": "L-15", "from": 11, "to": 4, "how": "年齢を感じて、残りの時間が気になる", "a": "11-10", "b": "4-08"}, {"id": "L-16", "from": 13, "to": 5, "how": "会社以外の肩書きが欲しくて、副業を考える", "a": "13-07", "b": "5-01"}, {"id": "L-17", "from": 5, "to": 6, "how": "本業で疲れて、副業の時間が取れない", "a": "5-05", "b": "6-01"}, {"id": "L-18", "from": 5, "to": 8, "how": "稼げないと、自分には無理だと思う", "a": "5-02", "b": "8-01"}, {"id": "L-19", "from": 12, "to": 7, "how": "講座や本を買って満足し、続かない", "a": "12-08", "b": "7-06"}, {"id": "L-20", "from": 6, "to": 7, "how": "時間がない・だらだらしてしまうと、続かない", "a": "6-02", "b": "7-01"}, {"id": "L-21", "from": 7, "to": 8, "how": "続かないと、続かない自分が嫌になる", "a": "7-02", "b": "8-01"}, {"id": "L-22", "from": 8, "to": 7, "how": "失敗が怖くて、最初の一歩が重くなる", "a": "8-05", "b": "7-04"}, {"id": "L-23", "from": 8, "to": 13, "how": "何者にもなれなかった気持ちが、このままでいいのかになる", "a": "8-03", "b": "13-03"}, {"id": "L-24", "from": 14, "to": 8, "how": "SNS で人と比べて落ち込む", "a": "14-01", "b": "8-04"}, {"id": "L-25", "from": 14, "to": 7, "how": "情報を集めるだけで、動けない", "a": "14-10", "b": "7-10"}, {"id": "L-26", "from": 5, "to": 7, "how": "始めても成果が出ず、続かない", "a": "5-02", "b": "7-01"}, {"id": "L-27", "from": 8, "to": 9, "how": "人の目が気になり、弱みを見せられない", "a": "8-07", "b": "9-08"}], "patterns": [{"id": "P7", "name": "体と心の余力が足りない", "short": ["体と心の", "余力不足"], "x": 280, "y": 200, "group": "env", "shape": "疲れが取れない、よく眠れない、気分が晴れない日が多い", "why": "余力が少ないと、ほかの悩みも重く感じやすい。順番として、余力を戻すことが先になることもある", "next": "平日の夜が使えない、残りの時間が気になる", "types": ["env", "habit"], "tips": ["休む時間を、先に予定に入れる", "寝る前の過ごし方を1つだけ変える", "つらさが続くときは、医療機関や公的な相談窓口に相談する"], "factors": [{"id": "f1", "text": "睡眠時間が足りない", "can": "part"}, {"id": "f2", "text": "寝る前にスマホを見てしまう", "can": "can"}, {"id": "f3", "text": "仕事の量や残業が多い", "can": "cannot"}, {"id": "f4", "text": "休みの日も疲れが抜けない", "can": "part"}, {"id": "f5", "text": "体を動かす時間がない", "can": "can"}, {"id": "f6", "text": "年齢による体の変化を感じる", "can": "cannot"}], "measures": [{"id": "m1", "text": "寝る30分前は、スマホを別の部屋に置く", "type": "env", "when": "today", "for": ["f1", "f2"]}, {"id": "m2", "text": "寝る時間を先に決めて、予定に入れる", "type": "habit", "when": "today", "for": ["f1"]}, {"id": "m3", "text": "何もしない休みの日を、月に1日予定に入れる", "type": "habit", "when": "month", "for": ["f4"]}, {"id": "m4", "text": "1日10分だけ歩く", "type": "habit", "when": "month", "for": ["f5", "f6"]}, {"id": "m5", "text": "疲れている日は「休むのも予定どおり」と考える", "type": "mind", "when": "today", "for": ["f3", "f4"]}, {"id": "m6", "text": "忙しい時期が終わる時期を確かめ、それまでは目標を下げる", "type": "mind", "when": "wait", "for": ["f3"]}, {"id": "m7", "text": "健康診断の結果から、気をつける数字を1つ決める", "type": "env", "when": "year", "for": ["f6"]}, {"id": "m8", "text": "つらさが続くときは、医療機関や相談窓口に相談する", "type": "env", "when": "today", "for": ["f1", "f4"]}]}, {"id": "P1", "name": "「先が見えない」不安", "short": ["先が見えない", "不安"], "x": 470, "y": 66, "group": "env", "shape": "お金・老後・将来がぼんやり不安で、何から考えればいいか分からない", "why": "不安の正体が、金額や期限の形になっていないと、頭の中でどんどん大きくなりやすい", "next": "「副業で稼がなきゃ」と焦る、「しないと損」の情報に振り回される", "types": ["env", "habit"], "tips": ["必要な金額や年数を、一度数字にしてみる", "「いつまでに、何が要るか」を時期で分ける", "考える日を決めて、それ以外の日は考えない"], "factors": [{"id": "f1", "text": "老後に必要な金額が分からない", "can": "can"}, {"id": "f2", "text": "年金がいくらもらえるか分からない", "can": "can"}, {"id": "f3", "text": "給料が上がらない", "can": "cannot"}, {"id": "f4", "text": "物価が上がっている", "can": "cannot"}, {"id": "f5", "text": "何から考えればいいか分からない", "can": "can"}, {"id": "f6", "text": "ニュースや情報で不安が増える", "can": "part"}], "measures": [{"id": "m1", "text": "年金の見込み額を、公式のサービスで確かめる", "type": "env", "when": "today", "for": ["f2"]}, {"id": "m2", "text": "毎月の支出を1か月記録して、生活費を数字にする", "type": "env", "when": "month", "for": ["f1", "f5"]}, {"id": "m3", "text": "老後に足りない額を、シミュレーターで一度出してみる", "type": "env", "when": "month", "for": ["f1"]}, {"id": "m4", "text": "お金のことを考える日を月1回に決め、ほかの日は考えない", "type": "habit", "when": "today", "for": ["f5", "f6"]}, {"id": "m5", "text": "ニュースを見る時間を決める", "type": "env", "when": "today", "for": ["f6"]}, {"id": "m6", "text": "「分からないから不安」を「調べれば分かる」と言い換える", "type": "mind", "when": "today", "for": ["f5"]}, {"id": "m7", "text": "収入をもう1つ作る準備を、1年かけて進める", "type": "habit", "when": "year", "for": ["f3"]}, {"id": "m8", "text": "物価や制度の変化は、年に1回まとめて見直す", "type": "mind", "when": "wait", "for": ["f4"]}]}, {"id": "P2", "name": "動けない・続かないのくり返し", "short": ["続かない", "くり返し"], "x": 236, "y": 330, "group": "habit", "shape": "時間がない・疲れた → 続かない → 続かない自分が嫌になる → また動けない", "why": "一歩が大きすぎる、0か100かで数える、1人で誰にも見られていない、が重なりやすい", "next": "自信をなくす、「今さら」と諦める", "types": ["habit", "env", "mind"], "tips": ["一歩を5分・1行の大きさに切る", "やる時間と場所を先に決める（スマホを離す など）", "少しでもやったら「やった日」と数える"], "factors": [{"id": "f1", "text": "最初の一歩が大きすぎる", "can": "can"}, {"id": "f2", "text": "平日は疲れて時間がない", "can": "part"}, {"id": "f3", "text": "やる時間と場所が決まっていない", "can": "can"}, {"id": "f4", "text": "1人で、誰にも見られていない", "can": "can"}, {"id": "f5", "text": "一度休むと、そのままやめてしまう", "can": "part"}, {"id": "f6", "text": "成果がすぐに出ない", "can": "cannot"}], "measures": [{"id": "m1", "text": "一歩を5分・1行の大きさにする", "type": "habit", "when": "today", "for": ["f1", "f2"]}, {"id": "m2", "text": "やる時間と場所を決める（帰りの電車、朝の10分など）", "type": "habit", "when": "today", "for": ["f3", "f2"]}, {"id": "m3", "text": "使う道具を出しっぱなしにしておく", "type": "env", "when": "today", "for": ["f3"]}, {"id": "m4", "text": "記録をつけて、目に入る場所に置く", "type": "env", "when": "today", "for": ["f4", "f5"]}, {"id": "m5", "text": "休んだ翌日は「再開した日」として数える", "type": "mind", "when": "today", "for": ["f5"]}, {"id": "m6", "text": "やっていることを人に話す・発信する", "type": "habit", "when": "month", "for": ["f4"]}, {"id": "m7", "text": "3か月は、成果ではなく続いた日数で測る", "type": "mind", "when": "month", "for": ["f6"]}, {"id": "m8", "text": "成果は1年単位で見る", "type": "mind", "when": "year", "for": ["f6"]}]}, {"id": "P5", "name": "ひとりで抱えこむ", "short": ["ひとりで", "抱えこむ"], "x": 430, "y": 312, "group": "habit", "shape": "相談できる相手がいない、頼まれると断れない、家族の将来まで背負っている", "why": "弱みを見せられない、「自分でなんとかすべき」と考えやすい", "next": "1人で続けられない、疲れがたまる", "types": ["habit", "mind", "env"], "tips": ["書き出す・AI に話すなど、まず外に出す", "頼ることも選択肢の1つと考える", "相談できる先を1つ決めておく"], "factors": [{"id": "f1", "text": "相談できる相手がいない", "can": "part"}, {"id": "f2", "text": "弱みを見せたくない", "can": "part"}, {"id": "f3", "text": "頼まれると断れない", "can": "can"}, {"id": "f4", "text": "家族の将来まで背負っている", "can": "part"}, {"id": "f5", "text": "会社の外に知り合いがいない", "can": "can"}, {"id": "f6", "text": "相手の反応や考えは変えられない", "can": "cannot"}], "measures": [{"id": "m1", "text": "悩みを紙に書き出して、外に出す", "type": "habit", "when": "today", "for": ["f1", "f2"]}, {"id": "m2", "text": "AI に話して、悩みを整理する", "type": "habit", "when": "today", "for": ["f1", "f2"]}, {"id": "m3", "text": "断るときの言葉を1つ用意しておく", "type": "habit", "when": "today", "for": ["f3"]}, {"id": "m4", "text": "「頼るのも選択の1つ」と考える", "type": "mind", "when": "today", "for": ["f2", "f4"]}, {"id": "m5", "text": "相談できる窓口を1つ調べておく", "type": "env", "when": "today", "for": ["f1"]}, {"id": "m6", "text": "家族と、背負っていることを1つだけ話す", "type": "habit", "when": "month", "for": ["f4"]}, {"id": "m7", "text": "会社の外の集まりに、月1回出てみる", "type": "habit", "when": "month", "for": ["f5"]}, {"id": "m8", "text": "相手の反応は、時間をかけて変わるものと考える", "type": "mind", "when": "wait", "for": ["f6"]}]}, {"id": "P4", "name": "比べて落ち込む", "short": ["比べて", "落ち込む"], "x": 118, "y": 252, "group": "mind", "shape": "SNS や同世代の活躍を見て、焦ったり落ち込んだりする", "why": "他の人の「結果」と、自分の「途中」を比べやすい。比べる相手がいつも上の人になる", "next": "自信をなくす、情報を集めるだけで動けない", "types": ["mind", "env"], "tips": ["比べる相手を「1か月前の自分」にする", "見る時間と、見る相手を減らす", "落ち込んだ回数を記録して、きっかけを知る"], "factors": [{"id": "f1", "text": "SNS を見る時間が長い", "can": "can"}, {"id": "f2", "text": "比べる相手が、いつも上の人", "can": "can"}, {"id": "f3", "text": "他人の結果と、自分の途中を比べている", "can": "can"}, {"id": "f4", "text": "同世代の活躍が目に入る", "can": "part"}, {"id": "f5", "text": "人からの評価が気になる", "can": "part"}, {"id": "f6", "text": "他人の成功そのもの", "can": "cannot"}], "measures": [{"id": "m1", "text": "比べる相手を「1か月前の自分」にする", "type": "mind", "when": "today", "for": ["f2", "f3"]}, {"id": "m2", "text": "他人の成功には「見えない途中がある」と考える", "type": "mind", "when": "today", "for": ["f3", "f6"]}, {"id": "m3", "text": "SNS を見る時間を決める", "type": "env", "when": "today", "for": ["f1"]}, {"id": "m4", "text": "落ち込むアカウントをミュートする", "type": "env", "when": "today", "for": ["f1", "f4"]}, {"id": "m5", "text": "比べて落ち込んだ回数を、1週間記録する", "type": "habit", "when": "today", "for": ["f1", "f5"]}, {"id": "m6", "text": "できたことを1日1行書く", "type": "habit", "when": "month", "for": ["f3", "f5"]}, {"id": "m7", "text": "半年前の自分と比べる日を、月1回決める", "type": "mind", "when": "month", "for": ["f2"]}, {"id": "m8", "text": "他人の成功は変えられないので、見ない時間を増やす", "type": "mind", "when": "wait", "for": ["f6"]}]}, {"id": "P6", "name": "変化に置いていかれる焦り", "short": ["変化への", "焦り"], "x": 382, "y": 140, "group": "mind", "shape": "AI や学び直し、若い人との差に焦るが、何から手を付ければいいか分からない", "why": "変化の全部を追おうとする、何に使うかが決まらないまま情報だけ集める", "next": "学ばなきゃと焦る、講座や本を買って満足する", "types": ["mind", "habit"], "tips": ["全部ではなく、自分の困りごと1つに使う", "毎週1回、決まった時間に触る", "1か月で1つできれば十分と決める"], "factors": [{"id": "f1", "text": "AI などのニュースが多すぎる", "can": "part"}, {"id": "f2", "text": "何に使えばいいか分からない", "can": "can"}, {"id": "f3", "text": "若い人との差を感じる", "can": "part"}, {"id": "f4", "text": "会社で新しい道具が使えない", "can": "cannot"}, {"id": "f5", "text": "学ぶ時間がない", "can": "part"}, {"id": "f6", "text": "技術の変化が速い", "can": "cannot"}], "measures": [{"id": "m1", "text": "自分の困りごとを1つ決めて、AI に使ってみる", "type": "habit", "when": "today", "for": ["f2"]}, {"id": "m2", "text": "ニュースは週1回まとめて見る", "type": "env", "when": "today", "for": ["f1"]}, {"id": "m3", "text": "「全部ではなく、1つ使えれば十分」と考える", "type": "mind", "when": "today", "for": ["f1", "f3"]}, {"id": "m4", "text": "毎週30分、決まった時間に触る", "type": "habit", "when": "month", "for": ["f5", "f2"]}, {"id": "m5", "text": "家で使える範囲から試す", "type": "env", "when": "month", "for": ["f4"]}, {"id": "m6", "text": "1年で、1つの使い方を身につける", "type": "mind", "when": "year", "for": ["f6", "f3"]}, {"id": "m7", "text": "会社の方針は、時間とともに変わるものとして待つ", "type": "mind", "when": "wait", "for": ["f4"]}]}, {"id": "P3", "name": "やりがい・意味の迷子", "short": ["やりがい・", "意味の迷子"], "x": 90, "y": 66, "group": "mind", "shape": "何のために働くのか、このままでいいのか、やりたいことが分からない", "why": "人の基準や「〜べき」で考えていて、自分が大事にしたいことが言葉になっていない", "next": "会社以外の何かを探す、毎日がなんとなく過ぎていく", "types": ["mind", "habit"], "tips": ["楽しかったこと・嫌だったことを書き出し、共通点を探す", "大きな答えを探す前に、小さく試す", "1年後にどうなっていたいかを1行で書く"], "factors": [{"id": "f1", "text": "何のために働くのか分からない", "can": "part"}, {"id": "f2", "text": "本当にやりたいことが分からない", "can": "can"}, {"id": "f3", "text": "毎日同じことの繰り返しに感じる", "can": "part"}, {"id": "f4", "text": "頑張っても評価されない", "can": "cannot"}, {"id": "f5", "text": "人の基準や「〜べき」で考えてしまう", "can": "can"}, {"id": "f6", "text": "会社の方針や役割は自分で選べない", "can": "cannot"}], "measures": [{"id": "m1", "text": "楽しかったこと・嫌だったことを、1週間書き出す", "type": "habit", "when": "today", "for": ["f1", "f2"]}, {"id": "m2", "text": "大事にしたいことを、3つの言葉にする", "type": "mind", "when": "today", "for": ["f1", "f5"]}, {"id": "m3", "text": "「〜べき」を「〜したい」に言い換えてみる", "type": "mind", "when": "today", "for": ["f5"]}, {"id": "m4", "text": "会社の外で、小さく試してみる（副業・趣味）", "type": "habit", "when": "month", "for": ["f2", "f3"]}, {"id": "m5", "text": "仕事の中で、自分で決められることを1つ探す", "type": "habit", "when": "month", "for": ["f3"]}, {"id": "m6", "text": "1年後にどうなっていたいかを、1行で書く", "type": "mind", "when": "year", "for": ["f1", "f2"]}, {"id": "m7", "text": "評価や役割は自分では決められないと割り切る", "type": "mind", "when": "wait", "for": ["f4", "f6"]}]}], "catPattern": {"1": "P3", "2": "P6", "3": "P1", "4": "P1", "5": "P2", "6": "P2", "7": "P2", "8": "P2", "9": "P5", "10": "P5", "11": "P7", "12": "P6", "13": "P3", "14": "P4"}};/*DATA-END*/
 (function(){
 'use strict';
-var KEY='liv-toolbox', TOOL='T-30';
-var GROUPS=[{k:'env',n:'物理的な理由'},{k:'habit',n:'行動'},{k:'mind',n:'考え方'}];
-var TYPES=[{k:'env',n:'物理'},{k:'habit',n:'習慣・行動'},{k:'mind',n:'考え方'}];
-var WHEN=[{k:'today',n:'今日から'},{k:'month',n:'1か月'},{k:'year',n:'1年'},{k:'wait',n:'時間にまかせる'}];
-var CAN=[{k:'can',n:'できる'},{k:'part',n:'一部できる'},{k:'cannot',n:'できない'}];
-var BIASES={allnone:'白か黒かで考える',should:'「〜べき」で縛る',future:'先のことを悪く決めつける',compare:'人と比べる',blame:'自分のせいにしすぎる',spread:'1つのことを全部に広げる',feelfact:'気持ちを事実と思う'};
+var KEY='liv-toolbox';
+var GNAME={env:'物理的な理由',habit:'行動',mind:'考え方'};
+var BIASES=[
+  {k:'allnone',n:'白か黒かで考える',d:'少しできても「できなかった」と数える'},
+  {k:'should',n:'「〜べき」で縛る',d:'こうあるべき、が強くて自分を責める'},
+  {k:'future',n:'先のことを悪く決めつける',d:'まだ起きていないことを、決まったように考える'},
+  {k:'compare',n:'人と比べる',d:'他の人の結果と、自分の途中を比べる'},
+  {k:'blame',n:'自分のせいにしすぎる',d:'変えられないことまで、自分の責任にする'},
+  {k:'spread',n:'1つのことを全部に広げる',d:'1回の失敗で「いつも」「何をやっても」と思う'},
+  {k:'feelfact',n:'気持ちを事実と思う',d:'不安だから、うまくいかないと決める'}
+];
+var REVIEW=[{d:7,n:'1週間後'},{d:14,n:'2週間後'},{d:30,n:'1か月後'}];
 var P={}, idx={}; DATA.patterns.forEach(function(p,i){ P[p.id]=p; idx[p.id]=i+1; });
 var W={}; DATA.worries.forEach(function(w){ W[w.id]=w; });
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); o.logs=o.logs||{}; o.logs[TOOL]=o.logs[TOOL]||[]; o.steps=o.steps||[]; o.checks=o.checks||[]; o.reports=o.reports||[]; return o; }catch(e){ return {logs:{'T-30':[]},steps:[],checks:[],reports:[]}; } }
-function store(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
-function meas(r){ var p=P[r.pattern]; return p ? p.measures.filter(function(m){return m.id===r.step;})[0] : null; }
-function md(s){ return s ? Number(s.slice(5,7))+'/'+Number(s.slice(8,10)) : ''; }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+function store(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); return true; }catch(e){ return false; } }
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1800); }
 
-function render(){
-  var o=load(), recs=o.logs[TOOL].filter(function(r){ return r.pattern && P[r.pattern]; }).map(function(r){ r.kind='one'; return r; });
-  /* 悩みチェックからのレポートは、いちばん影響が大きいパターンの1件として並べる */
-  o.reports.forEach(function(rp){ var p=P[rp.top]; if(!p) return; var fs=(rp.factors||{})[rp.top]||[];
-    var ms=p.measures.filter(function(x){ return !fs.length || x.for.some(function(f){return fs.indexOf(f)>=0;}); });
-    var st=ms.filter(function(x){return x.when==='today'&&x.type===p.group;})[0]||ms.filter(function(x){return x.when==='today';})[0]||ms[0];
-    recs.push({id:rp.id, kind:'report', date:rp.date, pattern:rp.top, worry:rp.ids.filter(function(id){return W[id]&&W[id].p===rp.top;})[0], factors:fs, step:st?st.id:null, weight:rp.weight, biases:rp.biases||[], review:rp.reviewDate, done:rp.done, total:rp.ids.length}); });
-  recs.sort(function(a,b){ return a.date<b.date?-1:1; });
-  if(!recs.length){
-    $('body').innerHTML='<section class="card"><h2>まだ記録がありません</h2><p class="hint">悩みチェックから結果レポートまで進むと、ここに時系列で並びます。</p><a class="go" href="index.html">1 悩みチェックへ</a></section>';
-    return;
-  }
-  var today=new Date().toISOString().slice(0,10);
-  var pc={}, gc={env:0,habit:0,mind:0}, cc={can:0,part:0,cannot:0}, tc={}, wc={}, bc={}, done=0;
-  recs.forEach(function(r){
-    pc[r.pattern]=(pc[r.pattern]||0)+1; gc[P[r.pattern].group]++;
-    P[r.pattern].factors.forEach(function(f){ if((r.factors||[]).indexOf(f.id)>=0) cc[f.can]++; });
-    var m=meas(r); if(m){ tc[m.type]=(tc[m.type]||0)+1; wc[m.when]=(wc[m.when]||0)+1; }
-    (r.biases||[]).forEach(function(k){ bc[k]=(bc[k]||0)+1; });
-    if(r.done) done++;
-  });
-  var topP = Object.keys(pc).sort(function(a,b){return pc[b]-pc[a];})[0];
-  var h='';
+var o=load(), ss=o.session;
+if(!ss || !ss.ids || !ss.ids.length){
+  $('body').innerHTML='<section class="card"><h2>先に悩みチェックをしてください</h2><p class="hint">悩みチェックで選んだ悩みを、ここで分解します。</p><a class="btn" href="index.html">1 悩みチェックへ</a>'+
+    '<p class="hint" style="margin-top:12px">1つの悩みだけを分解したいときは <a href="one.html">1つの悩みを分解する</a> を使ってください。</p></section>';
+  return;
+}
+ss.factors = ss.factors || {}; ss.biases = ss.biases || []; if(ss.weight==null) ss.weight=null; ss.review = ss.review || 7;
+var pats = ss.order.filter(function(id){ return ss.n[id]; });
 
-  /* まとめ */
-  h+='<section class="card"><h2>まとめ</h2><div class="kpis">'+
-    '<div class="kpi"><span>分解した悩み</span><b>'+recs.length+'</b></div>'+
-    '<div class="kpi"><span>期間</span><b style="font-size:17px">'+md(recs[0].date)+' 〜 '+md(recs[recs.length-1].date)+'</b></div>'+
-    '<div class="kpi"><span>いちばん多いパターン</span><b style="font-size:15px;color:var(--'+P[topP].group+')">'+idx[topP]+'. '+esc(P[topP].short.join(''))+'</b></div>'+
-    '<div class="kpi"><span>一歩ができた</span><b>'+done+' / '+recs.length+'</b></div></div></section>';
-
-  /* 時系列 */
-  h+='<section class="card"><h2>時系列</h2><p class="hint" style="margin:0 0 6px">横は日付、縦は7つのパターン。丸が大きいほど、そのときの悩みが重かったことを表します。塗りつぶしは一歩ができたもの。</p><div id="tl"></div></section>';
-
-  /* 傾向 */
-  function stack(list, counts){ var t=list.reduce(function(s,x){return s+(counts[x.k]||0);},0)||1;
-    return '<div class="stack">'+list.map(function(x){ var r=(counts[x.k]||0)/t*100; return r?'<span style="width:'+r+'%;background:var(--'+x.k+')">'+Math.round(r)+'%</span>':''; }).join('')+'</div>'+
-      '<div class="legend">'+list.map(function(x){return '<span><span class="dot" style="background:var(--'+x.k+')"></span>'+x.n+' '+(counts[x.k]||0)+'</span>';}).join('')+'</div>'; }
-  var maxP = Math.max.apply(null, Object.keys(pc).map(function(k){return pc[k];}));
-  h+='<section class="card"><h2>選んだ悩みの傾向</h2><div class="grid2"><div>'+
-    '<h3>3つの理由</h3>'+stack(GROUPS,gc)+
-    '<h3>7つのパターン</h3>'+DATA.patterns.map(function(p){ return '<div class="prow"><span>'+idx[p.id]+' '+esc(p.short.join(''))+'</span><div class="bar"><span style="width:'+((pc[p.id]||0)/maxP*100)+'%;background:var(--'+p.group+')"></span></div><span class="v">'+(pc[p.id]||0)+'</span></div>'; }).join('')+
-    '</div><div>'+
-    '<h3>選んだ状況：できる・できない</h3>'+stack(CAN,cc)+
-    '<h3>選んだ一歩の型</h3>'+stack(TYPES,tc)+
-    '<h3>選んだ一歩の時間軸</h3><div class="legend" style="font-size:13.5px;color:var(--ink)">'+WHEN.map(function(w){return '<span>'+w.n+' <b>'+(wc[w.k]||0)+'</b></span>';}).join('')+'</div>'+
-    '<h3>よく出る考え方のくせ</h3>'+(Object.keys(bc).length?Object.keys(bc).sort(function(a,b){return bc[b]-bc[a];}).slice(0,3).map(function(k){return '<div>'+BIASES[k]+'　<b>'+bc[k]+'</b>回</div>';}).join(''):'<span class="hint">まだ印がありません</span>')+
-    '</div></div><h3>気づきのヒント</h3><div id="ins"></div></section>';
-
-  /* 一覧（新しい順） */
-  h+='<section class="card"><h2>これまでの一歩</h2>'+recs.slice().reverse().map(function(r){
-    var m=meas(r), due=r.review && r.review<=today && !r.done;
-    return '<div class="item"><div class="d">'+md(r.date.slice(0,10))+(due?'<br><b style="color:var(--part)">見直す日です</b>':'')+'</div><div>'+
-      '<span class="pt" style="--g:var(--'+P[r.pattern].group+')">'+idx[r.pattern]+'. '+esc(P[r.pattern].short.join(''))+'</span><div>'+esc(W[r.worry]?W[r.worry].text:'')+'</div>'+
-      '<div class="s">'+(r.kind==='report'?'レポート（選んだ悩み '+r.total+'個）　<a href="report.html#r='+r.id+'">レポートを見る</a><br>まずの一歩：':'一歩：')+esc(m?m.text:'')+'　重さ '+r.weight+'</div></div>'+
-      '<button type="button" class="dn'+(r.done?' on':'')+'" data-id="'+r.id+'" data-k="'+r.kind+'">'+(r.done?'できた':'できた？')+'</button></div>';
+var h='<section class="card"><h2><span class="no">1</span>当てはまる状況を選ぶ（いくつでも）</h2>'+
+  '<p class="hint">悩みチェックで選んだ '+ss.ids.length+'個の悩みを、影響が大きいパターンの順に並べています。パターンごとに、当てはまる状況を選んでください。</p>'+
+  pats.map(function(pid){
+    var p=P[pid], ws=ss.ids.filter(function(id){return W[id].p===pid;});
+    return '<div class="pblock" style="--g:var(--'+p.group+')"><div class="pt">'+idx[pid]+'. '+esc(p.name)+'<small>'+GNAME[p.group]+'・選んだ悩み '+ws.length+'個</small></div>'+
+      '<div class="chips">'+ws.map(function(id){return '<span>'+esc(W[id].text)+'</span>';}).join('')+'</div>'+
+      '<div class="opts" data-p="'+pid+'">'+p.factors.map(function(f){ var on=(ss.factors[pid]||[]).indexOf(f.id)>=0; return '<label class="'+(on?'on':'')+'"><input type="checkbox" value="'+f.id+'"'+(on?' checked':'')+'>'+esc(f.text)+'</label>'; }).join('')+'</div></div>';
   }).join('')+'</section>';
+h+='<section class="card"><h2><span class="no">2</span>いまの重さと、考え方のくせ</h2>'+
+  '<p class="hint" style="margin:6px 0 4px">悩み全体の、いまの重さ（0＝気にならない、10＝頭から離れない）</p><div class="seg" id="weight"></div>'+
+  '<p class="hint" style="margin:12px 0 4px">悩みを考えるとき、当てはまる考え方のくせ（いくつでも）</p><div class="checks" id="biases"></div>'+
+  '<p class="hint" style="margin:12px 0 4px">次に見直す日</p><div class="seg" id="review"></div>'+
+  '<div class="nav"><a href="index.html">1 悩みチェックに戻る</a><button class="btn" id="go" type="button">3 結果レポートを見る</button></div></section>';
+$('body').innerHTML=h;
 
-  $('body').innerHTML=h;
-  drawTimeline(recs);
-  $('body').querySelectorAll('.dn').forEach(function(b){ b.onclick=function(){
-    var o2=load();
-    if(b.dataset.k==='report'){ o2.reports.forEach(function(r){ if(r.id===b.dataset.id) r.done=!r.done; }); }
-    else { o2.logs[TOOL].forEach(function(r){ if(r.id===b.dataset.id){ r.done=!r.done; o2.steps.forEach(function(s){ if(s.ref===r.id) s.done=r.done; }); } }); }
-    store(o2); render(); }; });
-
-  /* 気づき（決まった基準で出す。診断ではない） */
-  var ins=[], ct=cc.can+cc.part+cc.cannot;
-  if(recs.length>=2 && pc[topP]>=2) ins.push('「'+P[topP].name+'」を '+pc[topP]+'回選んでいます。このパターンの説明（<a href="patterns.html#'+topP+'" target="_blank" rel="noopener">別のタブで開く</a>）の「はじめの一歩のヒント」も見てみましょう。');
-  if(ct>=4 && cc.cannot>cc.can) ins.push('選んだ状況は「できない」が「できる」より多めです。できないものの中に、一部できることが隠れていないか、AI に相談する文で確かめてみましょう。');
-  if(recs.length>=3){ TYPES.forEach(function(t){ if(!tc[t.k]) ins.push('一歩に「'+t.n+'」の型をまだ選んでいません。次は、この型の対策も試すと選択肢が広がります。'); }); }
-  if(recs.length>=3 && !(wc.month||0) && !(wc.year||0)) ins.push('一歩が「今日から」に寄っています。1か月・1年で効く対策も1つ持つと、焦りにくくなります。');
-  var keys=Object.keys(bc).sort(function(a,b){return bc[b]-bc[a];}); if(keys.length && bc[keys[0]]>=2) ins.push('「'+BIASES[keys[0]]+'」がくり返し出ています。このくせが出たときの言い換えを1つ決めておくと役に立ちます。');
-  if(recs.length>=2 && done/recs.length<0.5) ins.push('一歩ができた割合が半分より少なめです。一歩を、もっと小さいもの（今日から・5分）にしてみるのも手です。');
-  var half=Math.floor(recs.length/2); if(recs.length>=4){ var a=recs.slice(0,half), b=recs.slice(half); var avg=function(x){return x.reduce(function(s,r){return s+r.weight;},0)/x.length;}; var d=avg(b)-avg(a);
-    if(d<=-1) ins.push('最近の悩みの重さは、前半より平均 '+(-d).toFixed(1)+' 軽くなっています。'); if(d>=1) ins.push('最近の悩みの重さは、前半より平均 '+d.toFixed(1)+' 重くなっています。土台（1 体と心の余力）から見直すのも手です。'); }
-  $('ins').innerHTML = ins.length ? ins.map(function(s){return '<div class="insight">'+s+'</div>';}).join('') : '<p class="hint">記録がもう少したまると、ここにヒントが出ます。</p>';
+document.querySelectorAll('.opts').forEach(function(box){ var pid=box.getAttribute('data-p');
+  box.querySelectorAll('input').forEach(function(c){ c.onchange=function(){ var a=ss.factors[pid]=ss.factors[pid]||[], i=a.indexOf(c.value);
+    if(c.checked&&i<0) a.push(c.value); if(!c.checked&&i>=0) a.splice(i,1); c.parentNode.classList.toggle('on',c.checked); save(); }; }); });
+function renderSeg(){
+  var wb=''; for(var i=0;i<=10;i++) wb+='<button type="button" data-v="'+i+'" class="'+(ss.weight===i?'on':'')+'">'+i+'</button>';
+  $('weight').innerHTML=wb; $('weight').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ ss.weight=Number(b.dataset.v); save(); renderSeg(); }; });
+  $('review').innerHTML=REVIEW.map(function(r){ return '<button type="button" data-d="'+r.d+'" class="'+(ss.review===r.d?'on':'')+'">'+r.n+'</button>'; }).join('');
+  $('review').querySelectorAll('button').forEach(function(b){ b.onclick=function(){ ss.review=Number(b.dataset.d); save(); renderSeg(); }; });
 }
-
-/* 時系列の図：横＝日付、縦＝パターン */
-function drawTimeline(recs){
-  var Wd=660, rowH=30, top=10, left=150, H=top+rowH*7+28;
-  var t0=new Date(recs[0].date.slice(0,10)).getTime(), t1=new Date(recs[recs.length-1].date.slice(0,10)).getTime();
-  if(t1-t0<7*864e5) t1=t0+7*864e5;
-  function x(d){ return left+12+(new Date(d.slice(0,10)).getTime()-t0)/(t1-t0)*(Wd-left-30); }
-  var s='<svg viewBox="0 0 '+Wd+' '+H+'" style="display:block;width:100%;max-width:900px;font-family:inherit">';
-  DATA.patterns.forEach(function(p,i){ var y=top+rowH*i+rowH/2;
-    s+='<line x1="'+left+'" y1="'+y+'" x2="'+(Wd-8)+'" y2="'+y+'" style="stroke:var(--line);stroke-dasharray:3 3"/>';
-    s+='<text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end" style="font-size:11px;fill:var(--'+p.group+');font-weight:700">'+(i+1)+' '+p.short.join('')+'</text>'; });
-  var ticks=4; for(var k=0;k<=ticks;k++){ var tt=new Date(t0+(t1-t0)*k/ticks); var xs=left+12+(Wd-left-30)*k/ticks;
-    s+='<text x="'+xs+'" y="'+(H-8)+'" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">'+(tt.getMonth()+1)+'/'+tt.getDate()+'</text>'; }
-  /* 同じ日のものは少しずらす */
-  var seen={};
-  recs.forEach(function(r){ var i=DATA.patterns.indexOf(P[r.pattern]), key=r.date.slice(0,10)+r.pattern; seen[key]=(seen[key]||0)+1;
-    var cx=x(r.date)+(seen[key]-1)*6, cy=top+rowH*i+rowH/2, rad=4+r.weight*0.9, col='var(--'+P[r.pattern].group+')';
-    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="'+rad.toFixed(1)+'" style="fill:'+(r.done?col:'var(--card)')+';stroke:'+col+';stroke-width:1.6;opacity:.9"><title>'+esc(W[r.worry]?W[r.worry].text:'')+'（重さ '+r.weight+'）</title></circle>'; });
-  s+='</svg>';
-  $('tl').innerHTML=s;
-}
-
-/* データ */
-$('export').onclick=function(){ var blob=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='nayami-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000); };
-$('import').onchange=function(){ var f=this.files[0]; if(!f) return; var r=new FileReader();
-  r.onload=function(){ try{ var i=JSON.parse(r.result); if(!i.logs) throw 0; var o=load(); var ids={}; o.logs[TOOL].forEach(function(x){ids[x.id]=1;}); (i.logs[TOOL]||[]).forEach(function(x){ if(!ids[x.id]) o.logs[TOOL].push(x); }); (i.checks||[]).forEach(function(c){ if(!o.checks.some(function(d){return d.date===c.date;})) o.checks.push(c); }); store(o); render(); alert('読み込みました'); }catch(e){ alert('読み込めないファイルです'); } };
-  r.readAsText(f); this.value=''; };
-$('wipe').onclick=function(){ if(!confirm('記録をぜんぶ消しますか？元に戻せません。')) return; try{ localStorage.removeItem(KEY); }catch(e){} render(); };
-render();
+$('biases').innerHTML=BIASES.map(function(b){ return '<label><input type="checkbox" value="'+b.k+'"'+(ss.biases.indexOf(b.k)>=0?' checked':'')+'><span>'+b.n+'<small>'+b.d+'</small></span></label>'; }).join('');
+$('biases').querySelectorAll('input').forEach(function(c){ c.onchange=function(){ ss.biases=Array.prototype.filter.call($('biases').querySelectorAll('input'),function(x){return x.checked;}).map(function(x){return x.value;}); save(); }; });
+renderSeg();
+function save(){ var o2=load(); o2.session=ss; store(o2); }
+$('go').onclick=function(){
+  if(ss.weight===null){ toast('いまの重さを選んでください'); $('weight').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  save(); location.href='report.html';
+};
 })();
 </script>
 <!--FOOT-START-->
